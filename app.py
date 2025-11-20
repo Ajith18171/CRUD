@@ -1,8 +1,6 @@
 from flask import Flask, render_template, request, redirect
 import mysql.connector
-
 app = Flask(__name__)
-
 # Database connection
 db = mysql.connector.connect(
     host="localhost",
@@ -11,11 +9,9 @@ db = mysql.connector.connect(
     database="crud"
 )
 cursor = db.cursor()
-
 @app.route('/')
 def index():
     return render_template('form.html')
-
 @app.route('/', methods=['GET' , 'POST'])
 def submit():
     message=''
@@ -47,31 +43,14 @@ def edit_user(user_id):
     cursor.execute("SELECT * FROM user WHERE id=%s",(user_id,))
     user=cursor.fetchone()
     return render_template('edit.html', user=user)
-# @app.route('/update/<int:user_id>', methods=['GET' , 'POST'])
-# def update(user_id):
-#     name = request.form['name']
-#     email = request.form['email']
-#     phone = request.form['phone']
-#     sql = "UPDATE user SET name=%s, email=%s, phone=%s WHERE id=%s"
-#     values = (name, email, phone, user_id)
-#     cursor.execute(sql, values)
-#     db.commit()
-#     cursor.execute("SELECT * FROM user WHERE id=%s", (user_id,))
-#     user = cursor.fetchone()
-#     message1="Data Updated successfully"
-#     return render_template('edit.html', user=user, message1=message1)
 @app.route('/update/<int:user_id>', methods=['POST'])
 def update(user_id):
     # Get the form data
     name = request.form['name']
     email = request.form['email']
     phone = request.form['phone']
-
-    # Fetch existing data
     cursor.execute("SELECT name, email, phone FROM user WHERE id=%s", (user_id,))
     user = cursor.fetchone()  # user = (name, email, phone)
-
-    # Check if any changes were made
     if (name, email, phone) == user:
         message1 = "No changes to update!"
     else:
@@ -80,8 +59,6 @@ def update(user_id):
         cursor.execute(sql, values)
         db.commit()
         message1 = "Data updated successfully"
-
-        # Fetch updated data to display
         cursor.execute("SELECT * FROM user WHERE id=%s", (user_id,))
         user = cursor.fetchone()
 
@@ -90,3 +67,4 @@ def update(user_id):
 
 if __name__ == "__main__":
     app.run(debug=True)
+
