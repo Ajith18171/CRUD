@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Update User</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="container">
+    <h2 class="title">Update User</h2>
+
+    <form action="/update/{{user[0]}}" method="POST" class="form-box">
+
+        <div class="form-group">
+            <label>Name:</label>
+            <input type="text" name="name" value="{{ user[1] }}" required>
+        </div>
+
+        <div class="form-group">
+            <label>Email:</label>
+            <input type="email" name="email" value="{{ user[2] }}" required>
+        </div>
+
+        <div class="form-group">
+            <label>Phone:</label>
+            <input type="text" name="phone" value="{{ user[3] }}" required>
+        </div>
+
+        <button type="submit" class="btn primary">Update User</button>
+    </form>
+
+    <a href="/home" class="btn secondary view-btn">Back to Users List</a>
+</div>
+
+{% if message1 %}
+<div id="updateModal" class="modal" style="display:flex;">
+    <div class="modal-content">
+        <h3>Update Info</h3>
+        <p>{{ message1 }}</p>
+    </div>
+</div>
+
+<script>
+    setTimeout(function() {
+        window.location.href = "/home";
+    },500);
+ 
+const form = document.querySelector('.form-box');
+const originalValues = {
+    name: "{{ user[1] }}",
+    email: "{{ user[2] }}",
+    phone: "{{ user[3] }}"
+};
+
+form.addEventListener('submit', function(e) {
+    const name = form.name.value;
+    const email = form.email.value;
+    const phone = form.phone.value;
+
+    if(name === originalValues.name && email === originalValues.email && phone === originalValues.phone){
+        e.preventDefault();
+        alert("No changes to update!");
+    }
+});
+
+
+</script>
+{% endif %}
+
+</body>
+</html>
